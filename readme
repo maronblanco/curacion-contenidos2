@@ -1,0 +1,78 @@
+# Gestor de Enlaces con Títulos H1 – Extensión de Chrome
+
+Extensión sencilla para **Google Chrome** que permite guardar un archivo HTML de cada página visitada.  
+Incluye opciones para **ver, copiar o eliminar enlaces**, manteniéndolos guardados durante al menos **dos horas**.
+
+---
+
+## 🧩 Funcionalidades
+
+- **Añadir enlace actual:** guarda la URL, el texto del primer `<h1>` de la pestaña activa y el archivo HTML correspondiente.  
+- **Listado de enlaces:** muestra todos los enlaces almacenados junto a su título.  
+- **Eliminar enlace:** permite borrar cualquier enlace individualmente.  
+- **Descargar al unísono:** opción para descargar todos los archivos HTML de las URLs guardadas.  
+- **Persistencia mínima:** los enlaces y los HTML descargables se conservan durante al menos **2 horas** mediante `chrome.storage.local`.
+
+---
+
+## 📁 Estructura del proyecto
+
+chrome-h1-links/
+│
+├── manifest.json # Configuración de la extensión
+├── popup.html # Interfaz del popup
+├── popup.js # Lógica de la interfaz
+├── popup.css # Estilos del popup
+├── background.js # Service worker (almacenamiento y control)
+├── content.js # Obtención del H1 de la página
+└── README.md
+
+yaml
+Copiar código
+
+---
+
+## 🔒 Permisos requeridos
+
+| Permiso | Descripción |
+|----------|-------------|
+| `"activeTab"` | Acceder a la pestaña actual |
+| `"scripting"` | Ejecutar código en la página activa |
+| `"storage"` | Guardar y recuperar enlaces |
+| `"clipboardWrite"` *(opcional)* | Copiar texto al portapapeles |
+
+---
+
+## ⚙️ Funcionamiento
+
+1. El usuario pulsa el **botón de la extensión** mientras navega.  
+2. La extensión obtiene la **URL** y el **primer `<h1>`** de la página activa.  
+3. Se guarda la URL + título y se descarga el archivo HTML de la página.  
+4. El **popup** muestra la lista con opciones para **eliminar** o **copiar** enlaces.
+
+---
+
+## 🧠 Conceptos clave
+
+- **Manifest V3:** define la estructura y permisos de la extensión.  
+- **Service Worker:** mantiene la lógica de fondo y el almacenamiento temporal.  
+- **Content Script:** obtiene el `<h1>` de la página activa.  
+- **chrome.storage.local:** gestiona la persistencia temporal (mínimo 2 h).  
+- **Clipboard API:** permite copiar la lista de URLs almacenadas.
+
+---
+
+## 🚀 Instalación en modo desarrollador
+
+1. Abre `chrome://extensions/` en tu navegador.  
+2. Activa el **Modo desarrollador** (esquina superior derecha).  
+3. Haz clic en **“Cargar sin empaquetar”**.  
+4. Selecciona la carpeta del proyecto `chrome-h1-links/`.  
+5. La extensión aparecerá en la barra de herramientas de Chrome.
+
+---
+
+## 🧾 Licencia
+
+Este proyecto puede distribuirse libremente con fines educativos o personales.  
+Autor: *(añade tu nombre o alias si deseas incluirlo)*
