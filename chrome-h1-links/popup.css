@@ -1,0 +1,119 @@
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  width: 360px;
+  background: var(--popup-bg, #f7f9fc);
+  color: #1f1f1f;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #1f2937;
+}
+
+button.secondary:hover {
+  background: #111827;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+button.danger:hover {
+  background: #b91c1c;
+}
+
+#status {
+  min-height: 18px;
+  margin: 0;
+  color: #059669;
+  font-size: 0.85rem;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.link-item {
+  background: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-item .info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.link-item .title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.link-item .url {
+  color: #2563eb;
+  font-size: 0.85rem;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.link-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.link-actions button {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}

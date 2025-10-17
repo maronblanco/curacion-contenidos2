@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de enlaces</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Enlaces guardados</h1>
+    <div class="actions">
+      <button id="add-link">Añadir enlace actual</button>
+      <button id="download-all" class="secondary">Descargar todos</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <ul id="links-list" class="links"></ul>
+  </main>
+
+  <template id="link-template">
+    <li class="link-item">
+      <div class="info">
+        <span class="title"></span>
+        <a class="url" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="link-actions">
+        <button class="copy">Copiar</button>
+        <button class="delete danger">Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="popup.js"></script>
+</body>
+</html>
